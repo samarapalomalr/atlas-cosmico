@@ -5,7 +5,7 @@ Duas pranchas interativas em 3D, feitas do zero com WebGL 2 (sem Three.js nem ne
 - **Prancha I · O Sistema Solar**: os planetas, Plutão, 14 luas principais, os cinturões de asteroides e de Kuiper e as sondas Voyager 1 e 2, New Horizons e Pioneer 10 e 11, nas posições reais para qualquer data. Dá para animar o tempo e alternar entre a escala visual e a escala real.
 - **Prancha II · A Via Láctea**: a estrutura da Galáxia (barra, bojo, braços espirais), mais de 10 mil estrelas reais ao redor do Sol nas distâncias medidas e objetos famosos como a Nebulosa de Órion, as Plêiades, Ômega Centauri e Sagitário A*. Inclui as duas estrelas que estudei na iniciação científica no Observatório Nacional: HD 15096 e HD 127392.
 
-**Demo:** _(coloque aqui o link da Vercel depois do deploy)_
+**Demo:** https://atlas-cosmico-theta.vercel.app
 
 ## O que é exato e o que é aproximado
 
