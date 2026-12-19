@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+.vercel/
+tools/*.csv
+tools/*.csv.gz
+__pycache__/

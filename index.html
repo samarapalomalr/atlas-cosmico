@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlas Cósmico · O Sistema Solar</title>
+  <meta name="description" content="O Sistema Solar em 3D, com as posições reais dos planetas, da Lua e das sondas Voyager e New Horizons para qualquer data.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;1,300&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="plate-solar">
+  <canvas id="view" tabindex="0" aria-label="Vista 3D do Sistema Solar. Arraste para girar, role para aproximar, clique num corpo para ver os dados."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="plate occluder">
+    <a class="brand" href="./">Atlas Cósmico</a>
+    <h1><span class="plate-no">Prancha I</span> O Sistema Solar</h1>
+    <nav class="plates" aria-label="Pranchas">
+      <a href="./" aria-current="page">I. Sistema Solar</a>
+      <a href="via-lactea.html">II. Via Láctea</a>
+    </nav>
+  </header>
+
+  <button class="controls-toggle occluder" aria-expanded="false" aria-controls="controls">Escala e camadas</button>
+  <aside id="controls" class="controls occluder">
+    <fieldset class="scale">
+      <legend>Escala</legend>
+      <label><input type="radio" name="scale" value="visual" checked> Visual</label>
+      <label><input type="radio" name="scale" value="real"> Real</label>
+    </fieldset>
+    <p id="scale-note" class="scale-note">Distâncias comprimidas e planetas ampliados, para caber tudo na tela. As direções são as reais.</p>
+    <fieldset class="layers">
+      <legend>Mostrar</legend>
+      <label><input type="checkbox" data-layer="orbits" checked> Órbitas</label>
+      <label><input type="checkbox" data-layer="moons" checked> Luas</label>
+      <label><input type="checkbox" data-layer="probes" checked> Sondas</label>
+      <label><input type="checkbox" data-layer="belts" checked> Cinturões</label>
+      <label><input type="checkbox" data-layer="labels" checked> Nomes</label>
+    </fieldset>
+    <button id="overview" class="text-btn">Ver o sistema inteiro</button>
+    <p class="credits">Planetas: elementos orbitais do JPL. Lua: teoria de Meeus. Sondas: JPL Horizons. Estrelas do fundo: <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">HYG</a> (CC BY-SA 4.0).</p>
+  </aside>
+
+  <aside id="panel" class="panel occluder" hidden aria-live="polite">
+    <button class="panel-close" aria-label="Fechar painel">Fechar</button>
+    <div class="panel-body"></div>
+  </aside>
+
+  <footer class="timebar">
+    <div id="bodies" class="bodies occluder" role="toolbar" aria-label="Ir para"></div>
+    <div class="time occluder">
+      <p id="date-label" class="date-label" aria-live="off"></p>
+      <div class="time-controls">
+        <label class="sr" for="date">Data</label>
+        <input id="date" type="date" min="1600-01-01" max="2400-12-31">
+        <button id="play" aria-pressed="false">Animar</button>
+        <label class="sr" for="speed">Velocidade</label>
+        <select id="speed">
+          <option value="1">1 dia por segundo</option>
+          <option value="7">1 semana por segundo</option>
+          <option value="30">1 mês por segundo</option>
+          <option value="365.25">1 ano por segundo</option>
+          <option value="3652.5">10 anos por segundo</option>
+        </select>
+        <button id="today" class="text-btn">Hoje</button>
+      </div>
+      <p id="warn" class="warn" hidden>Fora de 1800 a 2050 os elementos orbitais perdem precisão aos poucos.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="fallback">O Atlas Cósmico precisa de JavaScript e WebGL 2.</p></noscript>
+  <p id="nogl" class="fallback" hidden>Seu navegador não liberou WebGL 2, que o Atlas Cósmico usa para desenhar em 3D. Tente um Chrome, Firefox ou Safari atualizados.</p>
+  <script type="module">
+    import("./js/solar.js").catch((e) => { console.error(e); document.getElementById("nogl").hidden = false; });
+  </script>
+  <script type="module">import { setupDrawer } from "./js/ui.js"; setupDrawer();</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlas Cósmico · A Via Láctea</title>
+  <meta name="description" content="A Via Láctea em 3D: a estrutura da Galáxia, as estrelas reais perto do Sol e objetos famosos nas distâncias medidas.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;1,300&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="plate-galaxy">
+  <canvas id="view" tabindex="0" aria-label="Vista 3D da Via Láctea. Arraste para girar, role para aproximar, clique num nome para ver os dados."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="plate occluder">
+    <a class="brand" href="./">Atlas Cósmico</a>
+    <h1><span class="plate-no">Prancha II</span> A Via Láctea</h1>
+    <nav class="plates" aria-label="Pranchas">
+      <a href="./">I. Sistema Solar</a>
+      <a href="via-lactea.html" aria-current="page">II. Via Láctea</a>
+    </nav>
+  </header>
+
+  <button class="controls-toggle occluder" aria-expanded="false" aria-controls="controls">Vistas e legenda</button>
+  <aside id="controls" class="controls occluder">
+    <fieldset>
+      <legend>Vistas</legend>
+      <div class="views">
+        <button class="text-btn" data-view="tilted">Galáxia inteira</button>
+        <button class="text-btn" data-view="top">Vista de cima</button>
+        <button class="text-btn" data-view="side">De lado</button>
+        <button class="text-btn" data-view="local">Ao redor do Sol</button>
+        <button class="text-btn" data-view="near">Vizinhança do Sol</button>
+      </div>
+    </fieldset>
+    <ul class="legend">
+      <li><b style="background:#ff7aa0"></b>Berçários de estrelas</li>
+      <li><b style="background:#9ec8ff"></b>Aglomerados abertos</li>
+      <li><b style="background:#ffd98c"></b>Aglomerados globulares</li>
+      <li><b style="background:#73f2d9"></b>Nebulosas planetárias</li>
+      <li><b style="background:#bf99ff"></b>Remanescente de supernova</li>
+      <li><b style="background:var(--sun)"></b>Estrelas da minha IC</li>
+    </ul>
+    <p class="credits">
+      Estrelas reais (<span id="star-count">…</span>) do <a href="https://github.com/astronexus/HYG-Database" target="_blank" rel="noopener">catálogo HYG</a> (CC BY-SA 4.0), com distâncias de Hipparcos e Gaia.
+      Os braços, a barra e o disco são um modelo aproximado: de dentro da Galáxia, ninguém a viu de fora.
+    </p>
+  </aside>
+
+  <aside id="panel" class="panel occluder" hidden aria-live="polite">
+    <button class="panel-close" aria-label="Fechar painel">Fechar</button>
+    <div class="panel-body"></div>
+  </aside>
+
+  <div id="scalebar" class="scalebar" aria-hidden="true"><i></i><span></span></div>
+
+  <footer class="timebar">
+    <div id="bodies" class="bodies occluder" role="toolbar" aria-label="Ir para"></div>
+    <p class="hint occluder">Arraste para girar, role ou faça pinça para aproximar.<br>Clique num nome para ver os dados.</p>
+  </footer>
+
+  <noscript><p class="fallback">O Atlas Cósmico precisa de JavaScript e WebGL 2.</p></noscript>
+  <p id="nogl" class="fallback" hidden>Seu navegador não liberou WebGL 2, que o Atlas Cósmico usa para desenhar em 3D. Tente um Chrome, Firefox ou Safari atualizados.</p>
+  <script type="module">
+    import("./js/galaxy.js").catch((e) => { console.error(e); document.getElementById("nogl").hidden = false; });
+  </script>
+  <script type="module">import { setupDrawer } from "./js/ui.js"; setupDrawer();</script>
+</body>
+</html>
